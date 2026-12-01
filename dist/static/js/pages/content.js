@@ -216,29 +216,19 @@ export async function petitionsPage() {
 
 function openPetition({ template = null, petition = null }) {
   const title = petition?.title || template?.title || ''
-  const body = petition?.body || template?.body || ''
+  const summary = petition?.summary || ''
   modal({
-    title: petition ? 'تحرير عريضة' : 'عريضة جديدة',
+    title: petition ? 'تعديل موجز العريضة' : 'إرسال موجز قضية',
     wide: true,
-    body: `<div class="field"><label class="label">عنوان العريضة</label>
+    body: `<div class="field"><label class="label">موضوع العريضة</label>
         <input class="input" id="pt-title" value="${escapeHtml(title)}"></div>
-      <div class="field"><label class="label">النص (عدّل النقاط والبيانات)</label>
-        <textarea class="textarea" id="pt-body" rows="16" style="font-size:13.5px;line-height:1.9">${escapeHtml(body)}</textarea></div>
-      <p class="help">البيانات التي تكتبها محفوظة في حسابك فقط.</p>`,
-    footer: `<button class="btn btn-primary" data-save><i class="fa-solid fa-floppy-disk"></i> حفظ</button>
-             <button class="btn btn-ghost" data-print><i class="fa-solid fa-print"></i> طباعة</button>
+      <div class="field"><label class="label">موجز القضية</label>
+        <textarea class="textarea" id="pt-body" rows="8" maxlength="5000" placeholder="اكتب ملخصاً واضحاً عن قضيتك والوقائع والطلبات التي تريد عرضها على المكتب...">${escapeHtml(summary)}</textarea></div>
+      <p class="help">لن يظهر لك نص العريضة القانوني. أرسل موجز قضيتك فقط، وسيتولى المكتب مراجعته وإعداد العريضة المناسبة.</p>`,
+    footer: `<button class="btn btn-primary" data-save><i class="fa-solid fa-paper-plane"></i> إرسال الموجز</button>
              <button class="btn btn-ghost" data-cancel>إغلاق</button>`,
     onMount(root, close) {
       root.querySelector('[data-cancel]').addEventListener('click', close)
-      root.querySelector('[data-print]').addEventListener('click', () => {
-        const w = window.open('', '_blank')
-        if (!w) return toast('المتصفح منع النافذة', 'warn')
-        w.document.write(`<html dir="rtl"><head><meta charset="utf-8"><title>${escapeHtml(root.querySelector('#pt-title').value)}</title>
-          <style>body{font-family:'Cairo',serif;padding:40px;line-height:2;white-space:pre-wrap;font-size:15px}</style></head>
-          <body>${escapeHtml(root.querySelector('#pt-body').value)}</body></html>`)
-        w.document.close()
-        w.print()
-      })
       root.querySelector('[data-save]').addEventListener('click', async () => {
         const payload = {
           id: petition?.id,
@@ -249,7 +239,7 @@ function openPetition({ template = null, petition = null }) {
         try {
           const r = await post('/petitions', payload)
           close()
-          toast('تم حفظ العريضة ' + (r.code || ''), 'success')
+          toast('تم إرسال الموجز ' + (r.code || ''), 'success')
           navigate('/petitions')
         } catch (e) { toast(e.message, 'error') }
       })
