@@ -455,9 +455,10 @@ export async function adminSettings() {
   let s = {}
   let cats = []
   try {
-    const r = await get('/settings')
+    const r = await get('/admin/settings')
     s = r.settings
-    cats = r.categories || []
+    const c = await get('/settings')
+    cats = c.categories || []
   } catch (e) { return layout(`<div class="page">${errorCard(e.message)}</div>`) }
 
   const field = (key, label, extra = '') => `<div class="field"><label class="label">${label}</label>
@@ -526,7 +527,7 @@ export async function adminSettings() {
         const payload = {}
         for (const [k, v] of fd.entries()) payload[k] = v
         try {
-          await put('/settings', payload)
+          await put('/admin/settings', payload)
           const r = await get('/settings')
           state.settings = r.settings
           toast('تم حفظ الإعدادات', 'success')
