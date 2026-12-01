@@ -188,7 +188,7 @@ export async function petitionsPage() {
 
     <div class="section-title"><i class="fa-solid fa-folder-open"></i> عرائضي (${mine.length})</div>
     <div class="card"><div class="card-body flush">
-      ${mine.length ? mine.map((p) => `<div class="list-item" data-open="${p.id}">
+      ${mine.length ? mine.map((p) => `<div class="list-item">
         <div class="list-item-main"><strong>${escapeHtml(p.title)}</strong>
           <span>${escapeHtml(p.code)} · ${formatDate(p.updated_at || p.created_at)}</span></div>
         <div class="list-item-side"><button class="btn btn-ghost btn-sm" data-del-pet="${p.id}"><i class="fa-solid fa-trash"></i></button></div>
@@ -199,11 +199,6 @@ export async function petitionsPage() {
       document.querySelectorAll('[data-tpl]').forEach((el) => el.addEventListener('click', () => {
         const tpl = templates.find((t) => t.slug === el.dataset.tpl)
         if (tpl) openPetition({ template: tpl })
-      }))
-      document.querySelectorAll('[data-open]').forEach((el) => el.addEventListener('click', async (e) => {
-        if (e.target.closest('[data-del-pet]')) return
-        const p = mine.find((x) => String(x.id) === el.dataset.open)
-        if (p) openPetition({ petition: p })
       }))
       document.querySelectorAll('[data-del-pet]').forEach((b) => b.addEventListener('click', async () => {
         if (!(await confirmBox('حذف هذه العريضة؟', { danger: true, confirmText: 'حذف' }))) return
