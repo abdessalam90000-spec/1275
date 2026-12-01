@@ -219,9 +219,9 @@ function openPetition({ template = null, petition = null }) {
         <input class="input" id="pt-title" value="${escapeHtml(title)}"></div>
       <div class="field"><label class="label">موجز القضية</label>
         <textarea class="textarea" id="pt-body" rows="8" maxlength="5000" placeholder="اكتب ملخصاً واضحاً عن قضيتك والوقائع والطلبات التي تريد عرضها على المكتب...">${escapeHtml(summary)}</textarea></div>
-      <p class="help">لن يظهر لك نص العريضة القانوني. أرسل موجز قضيتك فقط، وسيتولى المكتب مراجعته وإعداد العريضة المناسبة.</p>`,
-    footer: `<button class="btn btn-primary" data-save><i class="fa-solid fa-paper-plane"></i> إرسال الموجز</button>
-             <button class="btn btn-ghost" data-cancel>إغلاق</button>`,
+      <p class="help">لن يظهر لك نص العريضة القانوني. أرسل موجز قضيتك فقط، وسيتولى المكتب مراجعته وإعداد العريضة المناسبة.</p>
+      <button class="btn btn-primary" data-save style="width:100%;margin-top:14px;justify-content:center"><i class="fa-solid fa-paper-plane"></i> إرسال الموجز</button>`,
+    footer: `<button class="btn btn-ghost" data-cancel>إغلاق</button>`,
     onMount(root, close) {
       root.querySelector('[data-cancel]').addEventListener('click', close)
       root.querySelector('[data-save]').addEventListener('click', async () => {
