@@ -355,7 +355,7 @@ export function layout(content, { hideChrome = false, after = null } = {}) {
     <aside class="sidebar">
       <div class="sidebar-brand">
         <div class="brand-seal"><i class="fa-solid fa-scale-balanced"></i></div>
-        <div><strong>${escapeHtml'استشارة اونلاين'}</strong>
+        <div><strong>${escapeHtml('استشارة اونلاين')}</strong>
         <span>${escapeHtml(state.settings.office_city || 'الجزائر')}</span></div>
       </div>
       <div style="overflow-y:auto;flex:1">
