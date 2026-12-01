@@ -107,14 +107,15 @@ export function fmtSize(bytes) {
 }
 
 /** شريط "اتصال" الهاتف في أعلى الصفحات */
-export function contactBar() {
+export function contactBar(phoneOverride = '') {
   const s = state.settings || {}
-  if (!s.office_phone) return ''
+  const phone = phoneOverride || s.office_phone || ''
+  if (!phone) return ''
   const wa = String(s.office_whatsapp || '').replace(/[^0-9]/g, '')
   return `<div class="contact-strip">
-    <a href="tel:${escapeHtml(s.office_phone)}" class="contact-strip-main">
+    <a href="tel:${escapeHtml(phone)}" class="contact-strip-main">
       <i class="fa-solid fa-phone-volume"></i>
-      <span>${escapeHtml(s.office_phone)}</span>
+      <span>${escapeHtml(phone)}</span>
       <small>هاتف الشركة</small>
     </a>
     ${wa ? `<a class="contact-strip-wa" href="https://wa.me/${wa}" target="_blank" rel="noopener" aria-label="واتساب">
