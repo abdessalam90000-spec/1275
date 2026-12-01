@@ -355,7 +355,7 @@ export function layout(content, { hideChrome = false, after = null } = {}) {
     <aside class="sidebar">
       <div class="sidebar-brand">
         <div class="brand-seal"><i class="fa-solid fa-scale-balanced"></i></div>
-        <div><strong>${escapeHtml(state.settings.office_short || 'استشارة الجزائر')}</strong>
+        <div><strong>${escapeHtml'استشارة اونلاين'}</strong>
         <span>${escapeHtml(state.settings.office_city || 'الجزائر')}</span></div>
       </div>
       <div style="overflow-y:auto;flex:1">
@@ -380,13 +380,13 @@ export function layout(content, { hideChrome = false, after = null } = {}) {
       <div class="topbar-brand">
         <a class="brand-seal" href="#/" style="text-decoration:none"><i class="fa-solid fa-scale-balanced"></i></a>
         <div class="brand-text">
-          <strong>${escapeHtml(inAdmin ? 'لوحة الإدارة' : (state.settings.office_short || 'استشارة الجزائر'))}</strong>
+          <strong>${escapeHtml(inAdmin ? 'لوحة الإدارة' : 'استشارة اونلاين')}</strong>
           <span>${escapeHtml(inAdmin ? 'إدارة المكتب' : (state.settings.office_tagline || 'استشارات قانونية'))}</span>
         </div>
       </div>
       <div class="topbar-spacer"></div>
       ${state.online ? '' : '<span class="badge badge-amber" title="وضع بدون اتصال"><i class="fa-solid fa-plug-circle-xmark"></i> دون اتصال</span>'}
-      <a class="icon-btn" href="tel:${escapeHtml(state.settings.office_phone || '')}" aria-label="اتصل بالمكتب" title="${escapeHtml(state.settings.office_phone || '')}">
+      <a class="icon-btn" href="tel:${escapeHtml('0670125760')}" aria-label="اتصل بالمكتب" title="${escapeHtml('0670125760')}">
         <i class="fa-solid fa-phone"></i>
       </a>
       <a class="icon-btn" href="#/notifications" aria-label="التنبيهات" id="bell-btn">
