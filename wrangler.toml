@@ -5,3 +5,7 @@ compatibility_date = "2026-12-01"
 
 [assets]
 directory = "./dist"
+[[d1_databases]]
+binding = "DB"
+database_name = "istishara-1275"
+database_id = "88ba245f-a087-4607-85c9-bf6f7cd15f9e"
