@@ -455,8 +455,9 @@ export async function adminSettings() {
   let s = {}
   let cats = []
   try {
-    const r = await get('/admin/settings'); s = r.settings
-    const c = await get('/categories'); cats = c.categories
+    const r = await get('/settings')
+    s = r.settings
+    cats = r.categories || []
   } catch (e) { return layout(`<div class="page">${errorCard(e.message)}</div>`) }
 
   const field = (key, label, extra = '') => `<div class="field"><label class="label">${label}</label>
