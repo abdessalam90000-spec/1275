@@ -7,7 +7,7 @@ import { contactBar } from '../ui.js'
 export function landing() {
   const s = state.settings
   return layout(`
-  ${contactBar()}
+  ${contactBar('0670125760')}
   <div class="page">
     <section class="hero" id="hero-section">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;position:relative">
@@ -78,12 +78,12 @@ export function landing() {
         <strong style="font-size:13.5px">${escapeHtml(s.office_name || 'المكتب')}</strong></div>
       <p class="small muted" style="line-height:1.9">
         ${escapeHtml(s.office_address || '')}<br>
-        <i class="fa-solid fa-phone tiny"></i> <span dir="ltr">${escapeHtml(s.office_phone || '')}</span>
+        <i class="fa-solid fa-phone tiny"></i> <span dir="ltr">${escapeHtml('0670125760')}</span>
         ${s.office_phone2 ? `&nbsp;·&nbsp; <span dir="ltr">${escapeHtml(s.office_phone2)}</span>` : ''}<br>
         <i class="fa-solid fa-clock tiny"></i> ${escapeHtml(s.office_hours || '')}
       </p>
       <div class="flex gap-1 mt-2 wrap">
-        <a class="btn btn-ghost btn-sm" href="tel:${escapeHtml(s.office_phone || '')}"><i class="fa-solid fa-phone"></i> اتصال</a>
+        <a class="btn btn-ghost btn-sm" href="tel:0670125760"><i class="fa-solid fa-phone"></i> اتصال</a>
         ${s.office_whatsapp ? `<a class="btn btn-ghost btn-sm" href="https://wa.me/${String(s.office_whatsapp).replace(/[^0-9]/g, '')}" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> واتساب</a>` : ''}
         <a class="btn btn-ghost btn-sm" href="#/verify"><i class="fa-solid fa-shield-check"></i> تحقق من وصل</a>
       </div>
