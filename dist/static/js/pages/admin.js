@@ -526,7 +526,7 @@ export async function adminSettings() {
         const payload = {}
         for (const [k, v] of fd.entries()) payload[k] = v
         try {
-          await put('/admin/settings', payload)
+          await put('/settings', payload)
           const r = await get('/settings')
           state.settings = r.settings
           toast('تم حفظ الإعدادات', 'success')
